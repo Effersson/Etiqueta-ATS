@@ -1,0 +1,14 @@
+{
+    "host": "192.168.2.5",
+    "port": 3050,
+    "database": "C:\\Reswincs\\Banco\\Resulth.FB",
+    "user": "SYSDBA",
+    "password": "masterkey",
+    "largura": "70",
+    "altura": "30",
+    "quantidade": "1",
+    "colunas": "1",
+    "qrcodeAtivo": true,
+    "impressoraSelecionada": ""
+  }
+  

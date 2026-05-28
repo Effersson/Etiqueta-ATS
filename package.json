@@ -1,0 +1,32 @@
+{
+  "name": "etiquetaats",
+  "version": "1.0.1",
+  "description": "Sistema de Etiquetas ATS",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "author": "ATS",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "node-firebird": "^2.3.2",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "electron": "^42.2.0",
+    "electron-builder": "^26.8.1"
+  },
+  "build": {
+    "appId": "com.etiqueta.ats",
+    "productName": "EtiquetaATS",
+    "win": {
+      "target": "nsis",
+      "icon": "icone.ico"
+    },
+    "directories": {
+      "output": "dist"
+    }
+  }
+}

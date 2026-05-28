@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="print.css">
+</head>
+<body>
+    <div id="print-preview" class="preview-grid"></div>
+    <script>
+        const { ipcRenderer } = require('electron');
+        
+        function formatarData(data) {
+            if (!data) return '';
+            const d = new Date(data);
+            return d.toLocaleDateString('pt-BR');
+        }
+
+        ipcRenderer.on('preparar-impressao', async (event, dados) => {
+            const container = document.getElementById('print-preview');
+            container.innerHTML = '';
+            container.style.gridTemplateColumns = `repeat(${dados.colunas}, auto)`;
+
+            const dadosOS = dados.dadosOS;
+            const quantidade = parseInt(dados.quantidade) || 1;
+            
+            let totalEtiquetas = quantidade;
+            if (dados.colunas === "2" && quantidade % 2 !== 0) totalEtiquetas = quantidade + 1;
+
+            for (let i = 0; i < totalEtiquetas; i++) {
+                const etiqueta = document.createElement('div');
+                
+                if (i >= quantidade) {
+                    etiqueta.className = 'etiqueta';
+                    etiqueta.style.width = `${dados.largura}mm`;
+                    etiqueta.style.height = `${dados.altura}mm`;
+                    etiqueta.style.visibility = 'hidden';
+                    container.appendChild(etiqueta);
+                    continue;
+                }
+
+                etiqueta.className = 'etiqueta';
+                etiqueta.style.width = `${dados.largura}mm`;
+                etiqueta.style.height = `${dados.altura}mm`;
+
+                let qrHtml = '';
+                if (dados.qrcodeAtivo && dados.qrImage) qrHtml = `<img src="${dados.qrImage}" class="qrcode">`;
+
+                etiqueta.innerHTML = `
+                    <div class="topo">
+                        <div class="os-container">
+                            <span class="os-texto">O.S.</span>
+                            <span class="os-numero">${dadosOS.IDOS_OSCABECALHO}</span>
+                        </div>
+                        <div class="topo-centro">
+                            <span class="valor-destaque">${dadosOS.MARCA || ''} ${dadosOS.MODELO || ''}</span>
+                        </div>
+                        <div class="topo-direita">
+                            <div class="data">${dadosOS.DATAABERTURAOS ? formatarData(dadosOS.DATAABERTURAOS) : ''}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="conteudo-etiqueta">
+                        <div class="cliente-nome">${dadosOS.CLIENTE || 'CLIENTE NÃO INFORMADO'}</div>
+                        <div class="linha"><span class="label">Equip:</span><span class="valor">${dadosOS.EQUIPAMENTO || ''}</span></div>
+                        <div class="linha"><span class="label">Série:</span><span class="valor">${dadosOS.NUMEROSERIE || ''}</span></div>
+                        <div class="linha"><span class="label">Def:</span><span class="valor">${dadosOS.DEFEITO || ''}</span></div>
+                        ${dados.observacao ? `<div class="obs"><span class="label">Obs:</span> ${dados.observacao}</div>` : ''}
+                    </div>
+                    ${qrHtml}
+                `;
+
+                container.appendChild(etiqueta);
+            }
+            ipcRenderer.send('executar-impressao');
+        });
+    </script>
+</body>
+</html>

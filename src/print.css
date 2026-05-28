@@ -1,0 +1,216 @@
+@page {
+    margin: 0;
+    size: auto;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: white;
+}
+
+#print-preview {
+    display: grid;
+    gap: 0;
+    padding: 0;
+    margin: 0;
+}
+
+/* --- ADICIONADO O RECUO DE SEGURANÇA À ESQUERDA (4mm) --- */
+.etiqueta {
+    background: white;
+    box-sizing: border-box;
+    overflow: hidden;
+    padding: 5px 6px 5px 4mm !important;
+    position: relative;
+    page-break-inside: avoid;
+    page-break-after: always;
+    border: none !important;
+}
+
+.topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed #aaa;
+    padding-bottom: 2px;
+    margin-bottom: 3px;
+}
+
+.topo-centro {
+    flex: 1;
+    text-align: center;
+    padding: 0 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.valor-destaque {
+    font-size: 10px !important;
+    font-weight: bold;
+    color: #222;
+    text-transform: uppercase;
+}
+
+.os-container {
+    display: flex;
+    align-items: baseline;
+    gap: 1px;
+}
+
+.os-texto {
+    font-size: 8px !important;
+    font-weight: bold;
+}
+
+.os-numero {
+    font-size: 26px !important;
+    font-weight: 900;
+    line-height: 0.8;
+}
+
+.data {
+    font-size: 11px !important; /* Aumentado de 8px para 11px */
+    font-weight: bold;
+    color: #000;
+}
+
+
+.conteudo-etiqueta {
+    padding-right: 46px;
+}
+
+.cliente-nome {
+    font-size: 10px !important;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #000;
+}
+
+.linha {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 1px;
+    line-height: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.label {
+    font-weight: bold;
+    font-size: 8.5px !important;
+}
+
+.valor {
+    font-weight: normal;
+    font-size: 8.5px !important;
+}
+
+.qrcode {
+    position: absolute;
+    right: 5px;
+    bottom: 5px;
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.obs {
+    margin-top: 2px;
+    font-size: 7.5px !important;
+    line-height: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
+
+/* --- AJUSTES DE IMPRESSÃO PARA 2 COLUNAS (ETIQUETA DUPLA) --- */
+#print-preview[style*="repeat(2"] {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    gap: 4mm !important;
+    width: 100%;
+}
+
+#print-preview[style*="repeat(2"] .etiqueta {
+    padding: 3px 5px 3px 4mm !important;
+    flex: 0 0 auto;
+}
+
+#print-preview[style*="repeat(2"] .os-numero {
+    font-size: 18px !important;
+    line-height: 0.8;
+}
+
+#print-preview[style*="repeat(2"] .os-texto {
+    font-size: 7px !important;
+}
+
+#print-preview[style*="repeat(2"] .valor-destaque {
+    font-size: 8px !important;
+}
+
+#print-preview[style*="repeat(2"] .cliente-nome {
+    font-size: 8px !important;
+    margin-bottom: 2px;
+    white-space: normal !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.1;
+}
+
+#print-preview[style*="repeat(2"] .label, 
+#print-preview[style*="repeat(2"] .valor {
+    font-size: 7.5px !important;
+}
+
+#print-preview[style*="repeat(2"] .qrcode {
+    width: 32px !important;
+    height: 32px !important;
+    right: 3px;
+    bottom: 3px;
+}
+
+#print-preview[style*="repeat(2"] .conteudo-etiqueta {
+    padding-right: 36px;
+}
+
+#print-preview[style*="repeat(2"] .obs {
+    font-size: 6.5px !important;
+}
+
+/* --- ESTILIZAÇÃO E POSICIONAMENTO DA LOGO DA EMPRESA --- */
+.topo-direita {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 1px;
+}
+
+.logo-empresa {
+    height: 12px !important;
+    width: auto;
+    object-fit: contain;
+}
+
+#print-preview[style*="repeat(2"] .logo-empresa {
+    height: 9px !important;
+}
+
+html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+}

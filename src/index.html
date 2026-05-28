@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Etiqueta ATS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="header-sidebar">
+                <h1>Etiqueta ATS</h1>
+                <button id="btnAbrirConfig" class="btn-icon">⚙️</button>
+            </div>
+
+            <label>Número da O.S (Enter)</label>
+            <input type="number" id="numeroOS">
+            <button id="btnBuscar">Buscar O.S</button>
+            <hr>
+            
+            <label>Observação</label>
+            <textarea id="observacao"></textarea>
+            <hr>
+
+            <label>Largura (mm)</label>
+            <input type="number" id="largura">
+
+            <label>Altura (mm)</label>
+            <input type="number" id="altura">
+
+            <label>Quantidade</label>
+            <input type="number" id="quantidade">
+
+            <label>Colunas</label>
+            <select id="colunas">
+                <option value="1">1 Coluna</option>
+                <option value="2">2 Colunas</option>
+            </select>
+
+            <div class="checkbox-container">
+                <input type="checkbox" id="chkQrCode" checked>
+                <label for="chkQrCode">Imprimir QR Code</label>
+            </div>
+            <hr>
+
+            <button id="btnImprimir">Imprimir (Ctrl+P)</button>
+        </div>
+        <div class="conteudo">
+            <div id="preview"></div>
+        </div>
+    </div>
+
+    <!-- MODAL DE CONFIGURAÇÕES -->
+    <div id="modalConfig" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Configurações do Sistema</h2>
+                <button id="btnFecharX" class="btn-fechar-x">&times;</button>
+            </div>
+            
+            <h3>Conexão Firebird</h3>
+            <label>Servidor (IP)</label>
+            <input type="text" id="cfgHost">
+            
+            <label>Porta</label>
+            <input type="number" id="cfgPorta">
+            
+            <label>Caminho do Banco (.FB)</label>
+            <input type="text" id="cfgBanco">
+            
+            <label>Usuário</label>
+            <input type="text" id="cfgUsuario">
+            
+            <label>Senha</label>
+            <input type="password" id="cfgSenha">
+
+            <button id="btnTestarConexao" class="btn-secundario">Testar Conexão</button>
+            
+            <hr>
+            <h3>Impressora Padrão</h3>
+            <select id="cfgImpressora">
+                <option value="">Impressora Padrão do Windows</option>
+            </select>
+
+            <div class="modal-actions">
+                <button id="btnFecharConfig" class="btn-secundario">Fechar / Sair</button>
+                <button id="btnSalvarConfig">Salvar Configurações</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>
